@@ -4168,6 +4168,30 @@ keymap(
     when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
 )
 
+keymap(
+    "Terminal app switching",
+    {
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-1
+        C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
+        C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-4
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-5
+    },
+    when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
+)
+
+keymap(
+    "JetBrains app switching",
+    {
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-1
+        C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
+        C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-4
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-5
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx),
+)
+
 ###  SLICE_MARK_END: user_apps  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
 
