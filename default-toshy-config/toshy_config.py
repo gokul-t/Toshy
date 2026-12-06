@@ -5830,7 +5830,7 @@ keymap("General Terminals", {
     C("Shift-RC-Left"):        [bind,C("C-Page_Up")],           # Tab nav: Go to prior tab (Left)
     C("Shift-RC-Right"):       [bind,C("C-Page_Down")],         # Tab nav: Go to next tab (Right)
 
-    C("LC-RC-f"):               C("Alt-F10"),                   # Toggle window maximized state (gnome?)
+    C("LC-RC-f"):               [C("Alt-F10"), C("C-b"), C("Shift-C")],  # Toggle fullscreen and tmux clock (gnome)
 
     # Ctrl Tab - In App Tab Switching
     C("LC-Tab") :               C("C-PAGE_DOWN"),
