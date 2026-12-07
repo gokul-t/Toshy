@@ -16,10 +16,13 @@ __pycache__/
 */*/*/__pycache__/
 */*/*/*/__pycache__/
 
-# Ignore any copy of `keyszer` installed in local root
+# Ignore any local copy of the keymapper (`keyszer`, now `keymapper`)
 keyszer/
 keyszer-temp/
 keyszer*/
+keymapper/
+keymapper-temp/
+keymapper*/
 
 # Ignore Dolphin `.directory` files with custom folder view settings
 .directory
