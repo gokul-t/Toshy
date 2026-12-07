@@ -1693,7 +1693,49 @@ def toggle_and_show_numlock_state(ctx: KeyContext):
 ###################################################################################################
 ###  SLICE_MARK_START: user_custom_functions  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 
+keymap(
+    "Cmd+A selects current terminal command line",
+    {
+        C("RC-a"): [C("C-a"), C("C-Space"), C("C-e")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
+)
 
+keymap(
+    "Cmd+A selects all in browsers",
+    {
+        C("RC-a"): [C("C-Home"), C("C-Shift-End")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_is_alt_select_browser(ctx) and not ctx_app_is_remote,
+)
+
+hmp_is_alt_select_browser = matchProps(
+    clas=".*(brave|chrom|chrome|edge|epiphany|falkon|firefox|floorp|librewolf|waterfox|vivaldi|zen).*"
+)
+
+keymap(
+    "Cmd+A selects all in GUI apps",
+    {
+        C("RC-a"): C("C-a")
+    },
+    when=lambda ctx: cnfg.screen_has_focus and not ctx_app_is_terminal and not ctx_app_is_remote,
+)
+
+keymap(
+    "Cmd+W closes browser tab",
+    {
+        C("RC-w"): [C("Esc"), C("C-w")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_is_alt_select_browser(ctx) and not ctx_app_is_remote,
+)
+
+keymap(
+    "Ctrl+W deletes previous word in GUI apps",
+    {
+        C("Super-w"): C("C-Backspace"),
+    },
+    when=lambda ctx: cnfg.screen_has_focus and not ctx_app_is_remote,
+)
 
 ###  SLICE_MARK_END: user_custom_functions  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
@@ -1888,6 +1930,39 @@ exclude_kpad_devs_Str = toRgxStr(exclude_kpad_devs_lst)
 
 # Hoist placed here because exclude_kpad_devs_Str is defined above
 hmp_not_kpad_devs               = matchProps(not_devn=exclude_kpad_devs_Str)
+
+# ==============================================================================
+# User custom modmaps for per-app CapsLock behavior (place in exclude_kpad_devs
+# slice region so they survive upgrades and run before built-in Caps modmaps)
+# ==============================================================================
+# Example: make CapsLock act as real Ctrl (with Esc on tap) in JetBrains IDEs,
+# while keeping physical Left Ctrl as Super/Cmd. Uncomment to enable.
+
+hmp_my_ctrl_apps = matchProps(clas="^jetbrains-(?!.*toolbox).*$")
+
+multipurpose_modmap("User: Caps is Esc/Ctrl in my apps", {
+    Key.CAPSLOCK:               [Key.ESC, Key.LEFT_CTRL],
+}, when = lambda ctx:
+    cnfg.capslock_mode == 'caps_is_esc_and_lctrl_role_swap' and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
+
+modmap("User: Caps is Ctrl in my apps", {
+    Key.CAPSLOCK:               Key.LEFT_CTRL,
+}, when = lambda ctx:
+    cnfg.capslock_mode == 'caps_is_lctrl_role_swap' and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
+
+modmap("User: L-Ctrl keeps Super in my apps", {
+    Key.LEFT_CTRL:              Key.LEFT_META,
+}, when = lambda ctx:
+    cnfg.capslock_mode in ('caps_is_esc_and_lctrl_role_swap', 'caps_is_lctrl_role_swap') and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
 
 modmap("Cond modmap - Forced Numpad feature",{
     # Make numpad be a numpad regardless of Numlock state (like an Apple keyboard in macOS)
@@ -4081,6 +4156,52 @@ keymap("User hardware keys", {
     not ctx_app_is_remote
 )
 
+keymap(
+    "Terminal workspace and tiling shortcuts",
+    {
+        C("LC-1"): [bind, C("Super-1")],
+        C("LC-2"): [bind, C("Super-2")],
+        C("LC-3"): [bind, C("Super-3")],
+        C("LC-4"): [bind, C("Super-4")],
+        C("LC-5"): [bind, C("Super-5")],
+        C("LC-RC-H"): C("LC-Super-H"),
+        C("LC-RC-L"): C("LC-Super-L"),
+    },
+    when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
+)
+
+keymap(
+    "Terminal app switching",
+    {
+        C("LC-RC-G"):     C("LC-Super-G"),      # switch-to-application-1
+        C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
+        C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
+        C("LC-RC-C"):     C("LC-Super-C"),      # switch-to-application-4
+        C("LC-RC-V"):     C("LC-Super-V"),      # switch-to-application-5
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-6
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-7
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-8
+        C("LC-RC-I"):     C("LC-Super-I"),      # switch-to-application-9
+    },
+    when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
+)
+
+keymap(
+    "JetBrains app switching",
+    {
+        C("LC-RC-G"):     C("LC-Super-G"),      # switch-to-application-1
+        C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
+        C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
+        C("LC-RC-C"):     C("LC-Super-C"),      # switch-to-application-4
+        C("LC-RC-V"):     C("LC-Super-V"),      # switch-to-application-5
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-6
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-7
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-8
+        C("LC-RC-I"):     C("LC-Super-I"),      # switch-to-application-9
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx),
+)
+
 ###  SLICE_MARK_END: user_apps  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
 
@@ -5719,7 +5840,7 @@ keymap("General Terminals", {
     C("Shift-RC-Left"):        [bind,C("C-Page_Up")],           # Tab nav: Go to prior tab (Left)
     C("Shift-RC-Right"):       [bind,C("C-Page_Down")],         # Tab nav: Go to next tab (Right)
 
-    C("LC-RC-f"):               C("Alt-F10"),                   # Toggle window maximized state (gnome?)
+    C("LC-RC-f"):               [C("Alt-F10"), C("C-b"), C("Shift-C")],  # Toggle fullscreen and tmux clock (gnome)
 
     # Ctrl Tab - In App Tab Switching
     C("LC-Tab") :               C("C-PAGE_DOWN"),
