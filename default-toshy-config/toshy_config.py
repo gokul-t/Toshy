@@ -4171,11 +4171,15 @@ keymap(
 keymap(
     "Terminal app switching",
     {
-        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-1
+        C("LC-RC-G"):     C("LC-Super-G"),      # switch-to-application-1
         C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
         C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
-        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-4
-        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-5
+        C("LC-RC-C"):     C("LC-Super-C"),      # switch-to-application-4
+        C("LC-RC-V"):     C("LC-Super-V"),      # switch-to-application-5
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-6
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-7
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-8
+        C("LC-RC-I"):     C("LC-Super-I"),      # switch-to-application-9
     },
     when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
 )
@@ -4183,11 +4187,15 @@ keymap(
 keymap(
     "JetBrains app switching",
     {
-        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-1
+        C("LC-RC-G"):     C("LC-Super-G"),      # switch-to-application-1
         C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
         C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
-        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-4
-        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-5
+        C("LC-RC-C"):     C("LC-Super-C"),      # switch-to-application-4
+        C("LC-RC-V"):     C("LC-Super-V"),      # switch-to-application-5
+        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-6
+        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-7
+        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-8
+        C("LC-RC-I"):     C("LC-Super-I"),      # switch-to-application-9
     },
     when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx),
 )
