@@ -4174,6 +4174,18 @@ keymap(
     when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
 )
 
+# Fullscreen in the JetBrains apps. Kept out of the shared keymap above on
+# purpose: `combo()` upper-cases the key, so an `LC-RC-F` entry there would be
+# the same combo as the terminal `LC-RC-f` mapping in "General Terminals" and
+# would shadow it (losing the tmux clock toggle).
+keymap(
+    "JetBrains fullscreen",
+    {
+        C("LC-RC-F"): C("Alt-F10"),     # GNOME toggle-fullscreen
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
+)
+
 keymap(
     "Terminal app switching",
     {
