@@ -4171,6 +4171,7 @@ keymap(
         C("LC-RC-L"): C("LC-Super-L"),
         C("LC-RC-W"): C("LC-Super-W"),
         C("LC-RC-Space"): C("LC-Super-Space"),   # GNOME window maximize
+        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),   # GNOME workspace collapse toggle
     },
     when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
 )
