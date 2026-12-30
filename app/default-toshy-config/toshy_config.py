@@ -4349,26 +4349,85 @@ keymap("User hardware keys", {
 )
 
 keymap(
-    "Terminal workspace and tiling shortcuts",
+    "Terminal support global shortcuts",
     {
         C("LC-1"): [bind, C("Super-1")],
         C("LC-2"): [bind, C("Super-2")],
         C("LC-3"): [bind, C("Super-3")],
         C("LC-4"): [bind, C("Super-4")],
         C("LC-5"): [bind, C("Super-5")],
+        C("LC-6"): [bind, C("Super-6")],
+        C("LC-7"): [bind, C("Super-7")],
+        C("LC-8"): [bind, C("Super-8")],
+        C("LC-9"): [bind, C("Super-9")],
+        C("LC-0"): [bind, C("Super-0")],
+        C("Shift-LC-1"): [bind, C("Shift-Super-1")],
+        C("Shift-LC-2"): [bind, C("Shift-Super-2")],
+        C("Shift-LC-3"): [bind, C("Shift-Super-3")],
+        C("Shift-LC-4"): [bind, C("Shift-Super-4")],
+        C("Shift-LC-5"): [bind, C("Shift-Super-5")],
+        C("Shift-LC-6"): [bind, C("Shift-Super-6")],
+        C("Shift-LC-7"): [bind, C("Shift-Super-7")],
+        C("Shift-LC-8"): [bind, C("Shift-Super-8")],
+        C("Shift-LC-9"): [bind, C("Shift-Super-9")],
+        C("Shift-LC-0"): [bind, C("Shift-Super-0")],
+        C("LC-RC-A"): C("LC-Super-A"),
+        C("LC-RC-B"): C("LC-Super-B"),
+        C("LC-RC-C"): C("LC-Super-C"),
+        C("LC-RC-D"): C("LC-Super-D"),
+        C("LC-RC-E"): C("LC-Super-E"),
+        # C("LC-RC-F"): C("LC-Super-F"), # Full Screen is Alt-F10
+        C("LC-RC-G"): C("LC-Super-G"),
         C("LC-RC-H"): C("LC-Super-H"),
+        C("LC-RC-I"): C("LC-Super-I"),
+        C("LC-RC-J"): C("LC-Super-J"),
+        C("LC-RC-K"): C("LC-Super-K"),
         C("LC-RC-L"): C("LC-Super-L"),
+        C("LC-RC-M"): C("LC-Super-M"),
+        C("LC-RC-N"): C("LC-Super-N"),
+        C("LC-RC-O"): C("LC-Super-O"),
+        C("LC-RC-P"): C("LC-Super-P"),
+        # C("LC-RC-Q"): C("LC-Super-Q"), # Quit
+        C("LC-RC-R"): C("LC-Super-R"),
+        C("LC-RC-S"): C("LC-Super-S"),
+        C("LC-RC-T"): C("LC-Super-T"),
+        C("LC-RC-U"): C("LC-Super-U"),
+        C("LC-RC-V"): C("LC-Super-V"),
         C("LC-RC-W"): C("LC-Super-W"),
-        C("LC-RC-Space"): C("LC-Super-Space"),   # GNOME window maximize
-        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),   # GNOME workspace collapse toggle
+        C("LC-RC-X"): C("LC-Super-X"),
+        C("LC-RC-Y"): C("LC-Super-Y"),
+        C("LC-RC-Z"): C("LC-Super-Z"),
+        C("LC-RC-Space"): C("LC-Super-Space"),
+        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),
+        C("LC-RC-comma"): C("LC-Super-comma"),
+        C("LC-RC-1"): C("LC-Super-1"),
+        C("LC-RC-2"): C("LC-Super-2"),
+        C("LC-RC-3"): C("LC-Super-3"),
+        C("LC-RC-4"): C("LC-Super-4"),
+        C("LC-RC-5"): C("LC-Super-5"),
+        C("LC-RC-6"): C("LC-Super-6"),
+        C("LC-RC-7"): C("LC-Super-7"),
+        C("LC-RC-8"): C("LC-Super-8"),
+        C("LC-RC-9"): C("LC-Super-9"),
+        C("LC-RC-Tab"): C("LC-Super-Tab"),
+        C("Shift-LC-RC-Tab"): C("Shift-LC-Super-Tab"),
+        C("Shift-LC-RC-C"): C("Shift-LC-Super-C"),
+        C("Alt-LC-H"): C("Alt-Super-H"),
+        C("Alt-LC-J"): C("Alt-Super-J"),
+        C("Alt-LC-K"): C("Alt-Super-K"),
+        C("Alt-LC-L"): C("Alt-Super-L"),
+        C("Alt-LC-RC-Left"): C("Alt-LC-Super-Left"),
+        C("Alt-LC-RC-Right"): C("Alt-LC-Super-Right"),
+        C("Shift-LC-Left"): C("Shift-Super-Left"),
+        C("Shift-LC-Right"): C("Shift-Super-Right"),
+        C("Shift-LC-Up"): C("Shift-Super-Up"),
+        C("Shift-LC-Down"): C("Shift-Super-Down"),
     },
     when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
 )
 
-# Fullscreen in the JetBrains apps. Kept out of the shared keymap above on
-# purpose: `combo()` upper-cases the key, so an `LC-RC-F` entry there would be
-# the same combo as the terminal `LC-RC-f` mapping in "General Terminals" and
-# would shadow it (losing the tmux clock toggle).
+# Leave LC-RC-F and LC-RC-Q out of the shared keymap so the terminal's
+# fullscreen/tmux and Fedora/Ubuntu lock shortcuts keep their existing behavior.
 keymap(
     "JetBrains fullscreen",
     {
@@ -4377,21 +4436,12 @@ keymap(
     when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
 )
 
-keymap(
-    "Terminal app switching",
-    {
-        C("LC-RC-G"):     C("LC-Super-G"),      # switch-to-application-1
-        C("LC-RC-T"):     C("LC-Super-T"),      # switch-to-application-2
-        C("LC-RC-B"):     C("LC-Super-B"),      # switch-to-application-3
-        C("LC-RC-C"):     C("LC-Super-C"),      # switch-to-application-4
-        C("LC-RC-V"):     C("LC-Super-V"),      # switch-to-application-5
-        C("LC-RC-E"):     C("LC-Super-E"),      # switch-to-application-6
-        C("LC-RC-M"):     C("LC-Super-M"),      # switch-to-application-7
-        C("LC-RC-comma"): C("LC-Super-comma"),  # switch-to-application-8
-        C("LC-RC-I"):     C("LC-Super-I"),      # switch-to-application-9
-    },
-    when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
-)
+if DISTRO_ID in ['ubuntu', 'fedora'] and DESKTOP_ENV == 'gnome':
+    keymap(
+        "JetBrains lock screen",
+        {C("LC-RC-Q"): C("Super-L")},
+        when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
+    )
 
 ###  SLICE_MARK_END: user_apps  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
