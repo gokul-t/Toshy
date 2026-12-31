@@ -4351,6 +4351,7 @@ keymap("User hardware keys", {
 keymap(
     "Terminal support global shortcuts",
     {
+        # Workspace selection (Enter returns to the previous workspace)
         C("LC-1"): [bind, C("Super-1")],
         C("LC-2"): [bind, C("Super-2")],
         C("LC-3"): [bind, C("Super-3")],
@@ -4360,7 +4361,10 @@ keymap(
         C("LC-7"): [bind, C("Super-7")],
         C("LC-8"): [bind, C("Super-8")],
         C("LC-9"): [bind, C("Super-9")],
-        # C("LC-0"): [bind, C("Super-0")], # ghostty reset font size
+        C("LC-Enter"): C("Super-Enter"),
+        # C("LC-0"): [bind, C("Super-0")], # Preserve Ghostty font reset.
+
+        # Move window to workspace (0 selects workspace 10)
         C("Shift-LC-1"): [bind, C("Shift-Super-1")],
         C("Shift-LC-2"): [bind, C("Shift-Super-2")],
         C("Shift-LC-3"): [bind, C("Shift-Super-3")],
@@ -4371,42 +4375,29 @@ keymap(
         C("Shift-LC-8"): [bind, C("Shift-Super-8")],
         C("Shift-LC-9"): [bind, C("Shift-Super-9")],
         C("Shift-LC-0"): [bind, C("Shift-Super-0")],
-        C("LC-RC-A"): C("LC-Super-A"),
-        C("LC-RC-B"): C("LC-Super-B"),
-        C("LC-RC-C"): C("LC-Super-C"),
-        C("LC-RC-D"): C("LC-Super-D"),
-        C("LC-RC-E"): C("LC-Super-E"),
-        # C("LC-RC-F"): C("LC-Super-F"), # Full Screen is Alt-F10
-        C("LC-RC-G"): C("LC-Super-G"),
-        C("LC-RC-H"): C("LC-Super-H"),
-        C("LC-RC-I"): C("LC-Super-I"),
-        C("LC-RC-J"): C("LC-Super-J"),
-        C("LC-RC-K"): C("LC-Super-K"),
-        C("LC-RC-L"): C("LC-Super-L"),
+
+        # Reorder workspaces
+        C("Alt-LC-RC-Left"): C("Alt-LC-Super-Left"),
+        C("Alt-LC-RC-Right"): C("Alt-LC-Super-Right"),
+
+        # Move window between monitors
+        C("Shift-LC-Left"): C("Shift-Super-Left"),
+        C("Shift-LC-Down"): C("Shift-Super-Down"),
+        C("Shift-LC-Up"): C("Shift-Super-Up"),
+        C("Shift-LC-Right"): C("Shift-Super-Right"),
+
+        # Switch applications (GNOME favorites 1-9)
         C("LC-RC-M"): C("LC-Super-M"),
-        C("LC-RC-N"): C("LC-Super-N"),
-        C("LC-RC-O"): C("LC-Super-O"),
-        C("LC-RC-P"): C("LC-Super-P"),
-        # C("LC-RC-Q"): C("LC-Super-Q"), # Quit
-        C("LC-RC-R"): C("LC-Super-R"),
         C("LC-RC-S"): C("LC-Super-S"),
-        C("LC-RC-T"): C("LC-Super-T"),
-        C("LC-RC-U"): C("LC-Super-U"),
         C("LC-RC-V"): C("LC-Super-V"),
-        C("LC-RC-W"): C("LC-Super-W"),
-        C("LC-RC-X"): C("LC-Super-X"),
-        C("LC-RC-Y"): C("LC-Super-Y"),
-        C("LC-RC-Z"): C("LC-Super-Z"),
-        C("Shift-LC-RC-H"): C("Shift-LC-Super-H"),
-        C("Shift-LC-RC-J"): C("Shift-LC-Super-J"),
-        C("Shift-LC-RC-K"): C("Shift-LC-Super-K"),
-        C("Shift-LC-RC-L"): C("Shift-LC-Super-L"),
-        C("Shift-LC-RC-U"): C("Shift-LC-Super-U"),
-        C("Shift-LC-RC-Y"): C("Shift-LC-Super-Y"),
-        C("Shift-LC-RC-Space"): C("Shift-LC-Super-Space"),
-        C("LC-RC-Space"): C("LC-Super-Space"),
-        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),
+        C("LC-RC-B"): C("LC-Super-B"),
+        C("LC-RC-Enter"): C("LC-Super-Enter"),
+        C("LC-RC-I"): C("LC-Super-I"),
+        C("LC-RC-C"): C("LC-Super-C"),
+        C("LC-RC-E"): C("LC-Super-E"),
         C("LC-RC-comma"): C("LC-Super-comma"),
+
+        # Open a new application window (GNOME favorites 1-9)
         C("LC-RC-1"): C("LC-Super-1"),
         C("LC-RC-2"): C("LC-Super-2"),
         C("LC-RC-3"): C("LC-Super-3"),
@@ -4416,26 +4407,74 @@ keymap(
         C("LC-RC-7"): C("LC-Super-7"),
         C("LC-RC-8"): C("LC-Super-8"),
         C("LC-RC-9"): C("LC-Super-9"),
-        # Keep Super held so the Tiling Shell layout popup stays open. Super must be
-        # first in the output: "bind" only holds the first output modifier.
-        C("LC-RC-Tab"): [bind, C("Super-LC-Tab")],
-        C("Shift-LC-RC-Tab"): [bind, C("Super-Shift-LC-Tab")],
+
+        # Tiling: focus left/down/up/right, then next/previous window
+        C("LC-RC-H"): C("LC-Super-H"),
+        C("LC-RC-J"): C("LC-Super-J"),
+        C("LC-RC-K"): C("LC-Super-K"),
+        C("LC-RC-L"): C("LC-Super-L"),
+        C("LC-RC-N"): C("LC-Super-N"),
+        C("LC-RC-P"): C("LC-Super-P"),
+
+        # Tiling: move left/down/up/right
         C("Alt-LC-H"): C("Alt-Super-H"),
         C("Alt-LC-J"): C("Alt-Super-J"),
         C("Alt-LC-K"): C("Alt-Super-K"),
         C("Alt-LC-L"): C("Alt-Super-L"),
+
+        # Tiling: span left/down/up/right, then all tiles
+        C("Shift-Alt-LC-H"): C("Shift-Alt-Super-H"),
+        C("Shift-Alt-LC-J"): C("Shift-Alt-Super-J"),
+        C("Shift-Alt-LC-K"): C("Shift-Alt-Super-K"),
+        C("Shift-Alt-LC-L"): C("Shift-Alt-Super-L"),
+        C("LC-RC-Space"): C("LC-Super-Space"),
+
+        # Tiling: untile current/all windows
+        C("Alt-LC-Enter"): C("Alt-Super-Enter"),
+        C("Shift-Alt-LC-Enter"): C("Shift-Alt-Super-Enter"),
+
+        # Layout cycling and held-modifier Tab shortcuts
+        # Super must be first in bound outputs to keep the popup open.
+        C("Alt-LC-Tab"): [bind, C("Super-Alt-Tab")],
+        C("Shift-Alt-LC-Tab"): [bind, C("Super-Shift-Alt-Tab")],
+        C("LC-RC-Tab"): [bind, C("Super-LC-Tab")],
+        C("Shift-LC-RC-Tab"): [bind, C("Super-Shift-LC-Tab")],
+
+        # Additional Ctrl+Super passthroughs
+        C("LC-RC-A"): C("LC-Super-A"),
+        C("LC-RC-D"): C("LC-Super-D"),
+        C("LC-RC-G"): C("LC-Super-G"),
+        C("LC-RC-O"): C("LC-Super-O"),
+        C("LC-RC-R"): C("LC-Super-R"),
+        C("LC-RC-T"): C("LC-Super-T"),
+        C("LC-RC-U"): C("LC-Super-U"),
+        C("LC-RC-W"): C("LC-Super-W"),
+        C("LC-RC-X"): C("LC-Super-X"),
+        C("LC-RC-Y"): C("LC-Super-Y"),
+        C("LC-RC-Z"): C("LC-Super-Z"),
+        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),
+        C("Shift-LC-RC-H"): C("Shift-LC-Super-H"),
+        C("Shift-LC-RC-J"): C("Shift-LC-Super-J"),
+        C("Shift-LC-RC-K"): C("Shift-LC-Super-K"),
+        C("Shift-LC-RC-L"): C("Shift-LC-Super-L"),
+        C("Shift-LC-RC-U"): C("Shift-LC-Super-U"),
+        C("Shift-LC-RC-Y"): C("Shift-LC-Super-Y"),
+        C("Shift-LC-RC-Space"): C("Shift-LC-Super-Space"),
+
+        # Additional Alt+Super passthroughs
         C("Alt-LC-Space"): C("Alt-Super-Space"),
         C("Shift-Alt-LC-Space"): C("Shift-Alt-Super-Space"),
-        C("Alt-LC-RC-Left"): C("Alt-LC-Super-Left"),
-        C("Alt-LC-RC-Right"): C("Alt-LC-Super-Right"),
-        C("Shift-LC-Left"): C("Shift-Super-Left"),
-        C("Shift-LC-Right"): C("Shift-Super-Right"),
-        C("Shift-LC-Up"): C("Shift-Super-Up"),
-        C("Shift-LC-Down"): C("Shift-Super-Down"),
+
+        # Handled by the terminal/JetBrains fullscreen and lock-screen maps.
+        # C("LC-RC-F"): C("LC-Super-F"),
+        # C("LC-RC-Q"): C("LC-Super-Q"),
     },
     when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
 )
 
+# Ctrl+Shift+Alt+Left/Right already move windows between GNOME workspaces.
+# LC-RC-Up/Down can reach tmux scrolling; their Shift variants can reach Ghostty
+# prompt navigation. Shift-LC-RC-Enter remains available for Ghostty split zoom.
 # Leave LC-RC-F and LC-RC-Q out of the shared keymap so the terminal's
 # fullscreen/tmux and Fedora/Ubuntu lock shortcuts keep their existing behavior.
 keymap(
