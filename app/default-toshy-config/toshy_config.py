@@ -2124,7 +2124,7 @@ hmp_not_kpad_devs               = matchProps(not_devn=exclude_kpad_devs_Str)
 # Example: make CapsLock act as real Ctrl (with Esc on tap) in JetBrains IDEs,
 # while keeping physical Left Ctrl as Super/Cmd. Uncomment to enable.
 
-hmp_my_ctrl_apps = matchProps(clas="^jetbrains-(?!.*toolbox).*$")
+hmp_my_ctrl_apps = matchProps(clas=r"^jetbrains-(?!.*toolbox).*$|^(?:md\.obsidian\.)?obsidian$|^(?:code|code-insiders|code-oss|com\.visualstudio\.code)$")
 
 multipurpose_modmap("User: Caps is Esc/Ctrl in my apps", {
     Key.CAPSLOCK:               [Key.ESC, Key.LEFT_CTRL],
