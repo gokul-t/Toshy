@@ -4472,23 +4472,21 @@ keymap(
     when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
 )
 
-# Ctrl+Shift+Alt+Left/Right already move windows between GNOME workspaces.
-# LC-RC-Up/Down can reach tmux scrolling; their Shift variants can reach Ghostty
-# prompt navigation. Shift-LC-RC-Enter remains available for Ghostty split zoom.
-# Leave LC-RC-F and LC-RC-Q out of the shared keymap so the terminal's
-# fullscreen/tmux and Fedora/Ubuntu lock shortcuts keep their existing behavior.
-keymap(
-    "JetBrains fullscreen",
-    {
-        C("LC-RC-F"): C("Alt-F10"),     # GNOME toggle-fullscreen
-    },
-    when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
-)
-
 if DISTRO_ID in ['ubuntu', 'fedora'] and DESKTOP_ENV == 'gnome':
     keymap(
-        "JetBrains lock screen",
-        {C("LC-RC-Q"): C("Super-L")},
+        "GUI Apps with Capslock as Ctrl",
+        {
+            C("LC-RC-Q"): C("Super-L"),
+            C("LC-RC-F"): C("Alt-F10")     # GNOME toggle-fullscreen
+        },
+        when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
+    )
+elif DESKTOP_ENV in ['cosmic', 'pop']:
+    keymap(
+        "GUI Apps with Capslock as Ctrl",
+        {
+            C("LC-RC-F"): C("Super-M"),    # Maximize window toggle
+        },
         when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
     )
 
