@@ -1879,7 +1879,49 @@ def toggle_and_show_numlock_state(ctx: KeyContext):
 ###################################################################################################
 ###  SLICE_MARK_START: user_custom_functions  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 
+keymap(
+    "Cmd+A selects current terminal command line",
+    {
+        C("RC-a"): [C("C-a"), C("C-Space"), C("C-e")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and ctx_app_is_terminal and not ctx_app_is_remote,
+)
 
+keymap(
+    "Cmd+A selects all in browsers",
+    {
+        C("RC-a"): [C("C-Home"), C("C-Shift-End")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_is_alt_select_browser(ctx) and not ctx_app_is_remote,
+)
+
+hmp_is_alt_select_browser = matchProps(
+    clas=".*(brave|chrom|chrome|edge|epiphany|falkon|firefox|floorp|librewolf|waterfox|vivaldi|zen).*"
+)
+
+keymap(
+    "Cmd+A selects all in GUI apps",
+    {
+        C("RC-a"): C("C-a")
+    },
+    when=lambda ctx: cnfg.screen_has_focus and not ctx_app_is_terminal and not ctx_app_is_remote,
+)
+
+keymap(
+    "Cmd+W closes browser tab",
+    {
+        C("RC-w"): [C("Esc"), C("C-w")]
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_is_alt_select_browser(ctx) and not ctx_app_is_remote,
+)
+
+keymap(
+    "Ctrl+W deletes previous word in GUI apps",
+    {
+        C("Super-w"): C("C-Backspace"),
+    },
+    when=lambda ctx: cnfg.screen_has_focus and not ctx_app_is_remote,
+)
 
 ###  SLICE_MARK_END: user_custom_functions  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
@@ -2074,6 +2116,39 @@ exclude_kpad_devs_Str = toRgxStr(exclude_kpad_devs_lst)
 
 # Hoist placed here because exclude_kpad_devs_Str is defined above
 hmp_not_kpad_devs               = matchProps(not_devn=exclude_kpad_devs_Str)
+
+# ==============================================================================
+# User custom modmaps for per-app CapsLock behavior (place in exclude_kpad_devs
+# slice region so they survive upgrades and run before built-in Caps modmaps)
+# ==============================================================================
+# Example: make CapsLock act as real Ctrl (with Esc on tap) in JetBrains IDEs,
+# while keeping physical Left Ctrl as Super/Cmd. Uncomment to enable.
+
+hmp_my_ctrl_apps = matchProps(clas=r"^jetbrains-(?!.*toolbox).*$|^(?:md\.obsidian\.)?obsidian$|^(?:code|code-insiders|code-oss|com\.visualstudio\.code)$")
+
+multipurpose_modmap("User: Caps is Esc/Ctrl in my apps", {
+    Key.CAPSLOCK:               [Key.ESC, Key.LEFT_CTRL],
+}, when = lambda ctx:
+    cnfg.capslock_mode == 'caps_is_esc_and_lctrl_role_swap' and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
+
+modmap("User: Caps is Ctrl in my apps", {
+    Key.CAPSLOCK:               Key.LEFT_CTRL,
+}, when = lambda ctx:
+    cnfg.capslock_mode == 'caps_is_lctrl_role_swap' and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
+
+modmap("User: L-Ctrl keeps Super in my apps", {
+    Key.LEFT_CTRL:              Key.LEFT_META,
+}, when = lambda ctx:
+    cnfg.capslock_mode in ('caps_is_esc_and_lctrl_role_swap', 'caps_is_lctrl_role_swap') and
+    cnfg.screen_has_focus and
+    hmp_my_ctrl_apps(ctx)
+)
 
 modmap("Cond modmap - Forced Numpad feature",{
     # Make numpad be a numpad regardless of Numlock state (like an Apple keyboard in macOS)
@@ -4273,6 +4348,150 @@ keymap("User hardware keys", {
     not ctx_app_is_remote
 )
 
+keymap(
+    "Terminal support global shortcuts",
+    {
+        # Workspace selection (Enter returns to the previous workspace)
+        C("LC-1"): [bind, C("Super-1")],
+        C("LC-2"): [bind, C("Super-2")],
+        C("LC-3"): [bind, C("Super-3")],
+        C("LC-4"): [bind, C("Super-4")],
+        C("LC-5"): [bind, C("Super-5")],
+        C("LC-6"): [bind, C("Super-6")],
+        C("LC-7"): [bind, C("Super-7")],
+        C("LC-8"): [bind, C("Super-8")],
+        C("LC-9"): [bind, C("Super-9")],
+        C("LC-Enter"): C("Super-Enter"),
+        # C("LC-0"): [bind, C("Super-0")], # Preserve Ghostty font reset.
+
+        # Move window to workspace (0 selects workspace 10)
+        C("Shift-LC-1"): [bind, C("Shift-Super-1")],
+        C("Shift-LC-2"): [bind, C("Shift-Super-2")],
+        C("Shift-LC-3"): [bind, C("Shift-Super-3")],
+        C("Shift-LC-4"): [bind, C("Shift-Super-4")],
+        C("Shift-LC-5"): [bind, C("Shift-Super-5")],
+        C("Shift-LC-6"): [bind, C("Shift-Super-6")],
+        C("Shift-LC-7"): [bind, C("Shift-Super-7")],
+        C("Shift-LC-8"): [bind, C("Shift-Super-8")],
+        C("Shift-LC-9"): [bind, C("Shift-Super-9")],
+        C("Shift-LC-0"): [bind, C("Shift-Super-0")],
+
+        # Reorder workspaces
+        C("Alt-LC-RC-Left"): C("Alt-LC-Super-Left"),
+        C("Alt-LC-RC-Right"): C("Alt-LC-Super-Right"),
+
+        # Move window between monitors
+        C("Shift-LC-Left"): C("Shift-Super-Left"),
+        C("Shift-LC-Down"): C("Shift-Super-Down"),
+        C("Shift-LC-Up"): C("Shift-Super-Up"),
+        C("Shift-LC-Right"): C("Shift-Super-Right"),
+
+        # Switch applications (GNOME favorites 1-9)
+        C("LC-RC-M"): C("LC-Super-M"),
+        C("LC-RC-S"): C("LC-Super-S"),
+        C("LC-RC-V"): C("LC-Super-V"),
+        C("LC-RC-B"): C("LC-Super-B"),
+        C("LC-RC-Enter"): C("LC-Super-Enter"),
+        C("LC-RC-I"): C("LC-Super-I"),
+        C("LC-RC-C"): C("LC-Super-C"),
+        C("LC-RC-E"): C("LC-Super-E"),
+        C("LC-RC-comma"): C("LC-Super-comma"),
+
+        # Open a new application window (GNOME favorites 1-9)
+        C("LC-RC-1"): C("LC-Super-1"),
+        C("LC-RC-2"): C("LC-Super-2"),
+        C("LC-RC-3"): C("LC-Super-3"),
+        C("LC-RC-4"): C("LC-Super-4"),
+        C("LC-RC-5"): C("LC-Super-5"),
+        C("LC-RC-6"): C("LC-Super-6"),
+        C("LC-RC-7"): C("LC-Super-7"),
+        C("LC-RC-8"): C("LC-Super-8"),
+        C("LC-RC-9"): C("LC-Super-9"),
+
+        # Tiling: focus left/down/up/right, then next/previous window
+        C("LC-RC-H"): C("LC-Super-H"),
+        C("LC-RC-J"): C("LC-Super-J"),
+        C("LC-RC-K"): C("LC-Super-K"),
+        C("LC-RC-L"): C("LC-Super-L"),
+        C("LC-RC-N"): C("LC-Super-N"),
+        C("LC-RC-P"): C("LC-Super-P"),
+
+        # Tiling: move left/down/up/right
+        C("Alt-LC-H"): C("Alt-Super-H"),
+        C("Alt-LC-J"): C("Alt-Super-J"),
+        C("Alt-LC-K"): C("Alt-Super-K"),
+        C("Alt-LC-L"): C("Alt-Super-L"),
+
+        # Tiling: span left/down/up/right, then all tiles
+        C("Shift-Alt-LC-H"): C("Shift-Alt-Super-H"),
+        C("Shift-Alt-LC-J"): C("Shift-Alt-Super-J"),
+        C("Shift-Alt-LC-K"): C("Shift-Alt-Super-K"),
+        C("Shift-Alt-LC-L"): C("Shift-Alt-Super-L"),
+        C("LC-RC-Space"): C("LC-Super-Space"),
+
+        # Tiling: untile current/all windows
+        C("Alt-LC-Enter"): C("Alt-Super-Enter"),
+        C("Shift-Alt-LC-Enter"): C("Shift-Alt-Super-Enter"),
+
+        # Layout cycling and held-modifier Tab shortcuts
+        # Super must be first in bound outputs to keep the popup open.
+        C("Alt-LC-Tab"): [bind, C("Super-Alt-Tab")],
+        C("Shift-Alt-LC-Tab"): [bind, C("Super-Shift-Alt-Tab")],
+        C("LC-RC-Tab"): [bind, C("Super-LC-Tab")],
+        C("Shift-LC-RC-Tab"): [bind, C("Super-Shift-LC-Tab")],
+
+        # Additional Ctrl+Super passthroughs
+        C("LC-RC-A"): C("LC-Super-A"),
+        C("LC-RC-D"): C("LC-Super-D"),
+        C("LC-RC-G"): C("LC-Super-G"),
+        C("LC-RC-O"): C("LC-Super-O"),
+        C("LC-RC-R"): C("LC-Super-R"),
+        C("LC-RC-T"): C("LC-Super-T"),
+        C("LC-RC-U"): C("LC-Super-U"),
+        C("LC-RC-W"): C("LC-Super-W"),
+        C("LC-RC-X"): C("LC-Super-X"),
+        C("LC-RC-Y"): C("LC-Super-Y"),
+        C("LC-RC-Z"): C("LC-Super-Z"),
+        C("LC-RC-Semicolon"): C("LC-Super-Semicolon"),
+        C("Shift-LC-RC-H"): C("Shift-LC-Super-H"),
+        C("Shift-LC-RC-J"): C("Shift-LC-Super-J"),
+        C("Shift-LC-RC-K"): C("Shift-LC-Super-K"),
+        C("Shift-LC-RC-L"): C("Shift-LC-Super-L"),
+        C("Shift-LC-RC-U"): C("Shift-LC-Super-U"),
+        C("Shift-LC-RC-Y"): C("Shift-LC-Super-Y"),
+        C("Shift-LC-RC-Space"): C("Shift-LC-Super-Space"),
+
+        # Additional Alt+Super passthroughs
+        C("Alt-LC-Space"): C("Alt-Super-Space"),
+        C("Shift-Alt-LC-Space"): C("Shift-Alt-Super-Space"),
+
+        # Handled by the terminal/JetBrains fullscreen and lock-screen maps.
+        # C("LC-RC-F"): C("LC-Super-F"),
+        # C("LC-RC-Q"): C("LC-Super-Q"),
+    },
+    when=lambda ctx: cnfg.screen_has_focus and (ctx_app_is_terminal or hmp_my_ctrl_apps(ctx)) and not ctx_app_is_remote,
+)
+
+# Ctrl+Shift+Alt+Left/Right already move windows between GNOME workspaces.
+# LC-RC-Up/Down can reach tmux scrolling; their Shift variants can reach Ghostty
+# prompt navigation. Shift-LC-RC-Enter remains available for Ghostty split zoom.
+# Leave LC-RC-F and LC-RC-Q out of the shared keymap so the terminal's
+# fullscreen/tmux and Fedora/Ubuntu lock shortcuts keep their existing behavior.
+keymap(
+    "JetBrains fullscreen",
+    {
+        C("LC-RC-F"): C("Alt-F10"),     # GNOME toggle-fullscreen
+    },
+    when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
+)
+
+if DISTRO_ID in ['ubuntu', 'fedora'] and DESKTOP_ENV == 'gnome':
+    keymap(
+        "JetBrains lock screen",
+        {C("LC-RC-Q"): C("Super-L")},
+        when=lambda ctx: cnfg.screen_has_focus and hmp_my_ctrl_apps(ctx) and not ctx_app_is_remote,
+    )
+
 ###  SLICE_MARK_END: user_apps  ###  EDITS OUTSIDE THESE MARKS WILL BE LOST ON UPGRADE
 ###################################################################################################
 
@@ -6103,7 +6322,7 @@ keymap("General Terminals", {
     C("Shift-RC-Left"):        [bind,C("C-Page_Up")],           # Tab nav: Go to prior tab (Left)
     C("Shift-RC-Right"):       [bind,C("C-Page_Down")],         # Tab nav: Go to next tab (Right)
 
-    C("LC-RC-f"):               C("Alt-F10"),                   # Toggle window maximized state (gnome?)
+    C("LC-RC-f"):               [C("Alt-F10"), C("C-b"), C("Shift-C")],  # Toggle fullscreen and tmux clock (gnome)
 
     # Ctrl Tab - In App Tab Switching
     C("LC-Tab") :               C("C-PAGE_DOWN"),
